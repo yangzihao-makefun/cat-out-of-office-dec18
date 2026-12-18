@@ -1,31 +1,35 @@
 #!/usr/bin/env python3
 """Cat's Out-of-Office.
 
-The joke needs a cat running an office it never agreed
-to staff. So the auto-reply treats the owner's holiday
-as abandonment, the inbox as a litter tray of other
-people's problems, and the emergency contact as the
-neighbour with the tin opener -- the only colleague
-whose job the cat actually respects. Authority,
-resentment and one practical instruction, in that order.
+Second draft, restructured around the cat's three
+priorities: it did not agree to cover this inbox,
+the human's holiday counts as abandonment, and the
+only emergency contact worth naming is the neighbour
+who operates the tin opener. Everything else is
+somebody else's problem until the human returns.
 """
 
 import os
 
-# Revision pass: wording tightened, output unchanged.
+LIMIT = 200  # gate cap for this bounty
+PARTS = (
+    "Out of office: my human is on holiday,",
+    "I am on the keyboard, and all emergencies",
+    "go to the neighbour with the tin opener.",
+)
 
 
 def text():
-    line = 'Out of office: my human is on holiday, I am on the keyboard, and all emergencies go to the neighbour with the tin opener.'
-    assert len(line) <= 200
+    line = " ".join(PARTS)
+    assert len(line) <= LIMIT
     return line
 
 
 def main():
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w") as f:
-        f.write(text() + "\n")
+    target = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(target, exist_ok=True)
+    with open(os.path.join(target, "entry.txt"), "w") as handle:
+        handle.write(text() + "\n")
     print(text())
 
 
